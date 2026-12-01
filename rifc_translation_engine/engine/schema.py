@@ -259,6 +259,57 @@ PLAYER_ALIASES: list[Alias] = [
     Alias("aerial_win_pct", "pct", ["aerial duels won %", "aerial duels won, %"]),
 ]
 
+# StatsBomb player season exports. StatsBomb IQ exports per 90 rates under plain labels ("Shots", "NP xG"), and the
+# API uses player_season_<stat>_90 keys, so with the StatsBomb provider every rate below is read as per 90.
+# Deliberately not mapped, because the definitions differ from the canonical metric: PAdj (possession adjusted)
+# tackles and interceptions, Deep Progressions (not the same as progressive passes), OBV, pressures, xGChain.
+# They stay in the stored original file and can be mapped by hand in the mapping table.
+STATSBOMB_PLAYER_ALIASES: list[Alias] = [
+    Alias("player_name", "value", ["player", "player name", "name", "player_name"]),
+    Alias("provider_player_id", "value", ["player id", "player_id"]),
+    Alias("birth_date", "value", ["birth date", "date of birth", "birth_date"]),
+    Alias("age", "value", ["age"]),
+    Alias("nationality", "value", ["nationality", "country", "player nationality"]),
+    Alias("position_raw", "value", ["primary position", "position", "player season most recent position",
+                                    "most recent position", "positions"]),
+    Alias("team", "value", ["team", "team name", "team_name", "club"]),
+    Alias("league", "value", ["competition", "competition name", "competition_name", "league"]),
+    Alias("season", "value", ["season", "season name", "season_name"]),
+    Alias("minutes", "value", ["minutes", "player season minutes", "mins", "minutes played"]),
+    Alias("matches", "value", ["appearances", "apps", "player season appearances", "matches"]),
+    Alias("starts", "value", ["starting appearances", "player season starting appearances", "starts"]),
+    Alias("foot", "value", ["preferred foot", "foot"]),
+    Alias("height_cm", "value", ["height", "player height"]),
+    Alias("goals", "p90", ["goals", "player season goals 90", "goals 90"]),
+    Alias("np_goals", "p90", ["np goals", "non penalty goals", "player season npg 90", "npg 90", "npg"]),
+    Alias("xg", "p90", ["xg", "player season xg 90", "xg 90"]),
+    Alias("npxg", "p90", ["np xg", "npxg", "player season np xg 90", "np xg 90"]),
+    Alias("assists", "p90", ["assists", "player season assists 90", "assists 90"]),
+    Alias("xa", "p90", ["xg assisted", "xa", "player season xa 90", "xa 90", "op xg assisted"]),
+    Alias("shots", "p90", ["shots", "np shots", "player season np shots 90", "np shots 90"]),
+    Alias("key_passes", "p90", ["key passes", "player season key passes 90", "key passes 90"]),
+    Alias("succ_dribbles", "p90", ["successful dribbles", "dribbles", "player season dribbles 90", "dribbles 90"]),
+    Alias("pass_pct", "pct", ["passing%", "passing %", "pass completion", "player season passing ratio",
+                              "passing ratio"]),
+    Alias("touches_att_box", "p90", ["touches in box", "touches inside box", "player season touches inside box 90"]),
+    Alias("passes_to_box", "p90", ["passes into box", "passes inside box", "op passes into box",
+                                   "player season passes into box 90", "player season op passes into box 90"]),
+    Alias("tackles", "p90", ["tackles", "player season tackles 90", "tackles 90"]),
+    Alias("interceptions", "p90", ["interceptions", "player season interceptions 90", "interceptions 90"]),
+    Alias("aerials_won", "p90", ["aerial wins", "aerials won", "player season aerial wins 90", "aerial wins 90"]),
+    Alias("aerial_win_pct", "pct", ["aerial win%", "aerial win %", "player season aerial ratio", "aerial ratio"]),
+    Alias("recoveries", "p90", ["ball recoveries", "recoveries", "player season ball recoveries 90"]),
+    Alias("crosses", "p90", ["crosses", "player season crosses 90"]),
+    Alias("accurate_crosses", "p90", ["successful crosses", "player season successful crosses 90"]),
+    Alias("penalty_goals", "total", ["penalty goals", "player season penalty goals"]),
+]
+
+# Headers that only StatsBomb uses: a file with two or more of these is read as StatsBomb even if the provider box
+# was left on Wyscout.
+STATSBOMB_MARKERS = ("obv", "padj", "deep progressions", "xg assisted", "player season ", "xgchain", "xg buildup",
+                     "pressure regains", "counterpressures", "np xg", "aerial win%", "passing%")
+
+
 # Wyscout style "volume per 90" + "success %" pairs that let us derive a won/
 # successful per 90 count. (volume header, pct header, canonical target)
 DERIVED_SUCCESS_PAIRS = [

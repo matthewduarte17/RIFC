@@ -43,7 +43,7 @@ Building a release: `python tools/make_release.py --version <version> --out <zip
 
 **Recruitment**
 * **Recruitment Discovery** (opens first): one point per player, from his own latest eligible season, with a league filter (default League One and MLS NEXT Pro), current and historical pools, and a Historical seasons mode. Choose the position, projected Championship or current league numbers, a preset view or your own axes, colour, size by minutes, filters and name search. RIFC players are teal stars at their observed numbers. Click or box select players to see them, open a profile or add them to the shortlist.
-* **Potential Targets**: pick a role and a recruitment priority (preset or your own criteria). Validated mode uses only High or Medium confidence projections; Exploratory watchlist uses everything and is labelled as such. Each player shows why he surfaced, video priorities and the RIFC comparison. StatsBomb RIFC team context sits at the top.
+* **Scout Search** (the start page): describe the player you need in plain words ("a ball-winning 6 under 25 who is secure in possession", "a centre back like K. Yao but younger"). The brief is read into criteria you can adjust (roles, leagues, age, minutes, foot, height, weighted qualities), every eligible player is ranked on the neutral Championship projections, and each one shows why he stands out, how far to trust it and how he compares with RIFC's current players in the role. Optional: Claude reads free-form briefs (needs an Anthropic API key; only the typed brief is sent); "Add RIFC's weak spots"; "Weight like my shortlist". Potential Targets and the Daily Brief were removed in this version.
 * **Player Profile**: one profile per player with every season (career table, trends, club history), last recorded club kept apart from the current club (unverified until you record a verification), then the projection for the season you choose. Full header (nothing truncated), a plain sentence on the headline projection, projection cards for the role, "Why this projection?" with the model's own steps, percentile strips against Championship players and RIFC players, a separate uncertainty chart, a minutes scenario, RIFC comparison, scouting notes, the full table and the one page report.
 * **Compare with RIFC**: a candidate against two to four RIFC players, with takeaways, striker questions and per metric bars (projected, current, RIFC observed, Championship band and median).
 * **Recruitment Shortlist**: saved candidates side by side at standard minutes.
@@ -58,7 +58,7 @@ Order after new data: import, refit (Translation Model), Backtest, Team Context 
 
 ## Recruitment monitor (new)
 
-Reads public recruitment news, connects it to the players already in this database, keeps a **Recruitment Inbox** and a **Daily Brief**
+Reads public recruitment news, connects it to the players already in this database, keeps a **Recruitment Inbox**
 (Recruitment menu) and a **Monitor Status** page (Admin menu). It runs a catch-up scan each time you start the app and can run a
 daily scan on its own. It never changes the model, benchmarks, datasets, player IDs or shortlist except when you press a button.
 See `README_MONITOR.md`.

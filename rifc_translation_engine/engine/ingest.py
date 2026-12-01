@@ -16,8 +16,8 @@ from . import db
 from .config import RAW_DIR
 from .normalize import (norm_header, norm_name, norm_team, parse_age, parse_height,
                         parse_season, to_number)
-from .schema import (DATASET_TYPES, DERIVED_SUCCESS_PAIRS, METRICS, SUPPORT_FIELDS,
-                     position_group)
+from .schema import (DATASET_TYPES, DERIVED_SUCCESS_PAIRS, METRICS, STATSBOMB_MARKERS, STATSBOMB_PLAYER_ALIASES,
+                     SUPPORT_FIELDS, position_group)
 
 IGNORE = "(ignore)"
 
@@ -72,14 +72,25 @@ def target_options(dataset_type: str) -> list[str]:
     return [IGNORE] + seen
 
 
-def auto_map(columns: list[str], dataset_type: str) -> list[ColumnMap]:
+def looks_statsbomb(columns: list[str]) -> bool:
+    """True when two or more headers are ones only StatsBomb exports use."""
+    heads = [norm_header(c) for c in columns]
+    marks = [norm_header(m) for m in STATSBOMB_MARKERS]
+    return sum(any(m in h for m in marks) for h in heads) >= 2
+
+
+def auto_map(columns: list[str], dataset_type: str, provider: str | None = None) -> list[ColumnMap]:
     """Assign columns to canonical fields.
 
     Aliases are tried in priority order, so when a file has both 'Team' and
     'Team within selected timeframe' (Wyscout), the season team wins and 'Team'
     falls through to the current club field.
+    StatsBomb player files (provider StatsBomb, or recognised from their headers) use the StatsBomb list, where
+    rates are per 90.
     """
     aliases = DATASET_TYPES[dataset_type][1]
+    if dataset_type == "player_season" and (provider == "StatsBomb" or (provider is None and looks_statsbomb(columns))):
+        aliases = STATSBOMB_PLAYER_ALIASES
     heads = {col: norm_header(col) for col in columns}
     out = {col: ColumnMap(col) for col in columns}
     taken_cols, taken_targets = set(), set()
@@ -552,7 +563,7 @@ def import_file(path: str | Path, opt: ImportOptions, sheet: str | None = None,
     sheets = read_file(data, path.name)
     sheet = sheet or next(iter(sheets))
     raw = sheets[sheet]
-    maps = mapping or auto_map(list(raw.columns), opt.dataset_type)
+    maps = mapping or auto_map(list(raw.columns), opt.dataset_type, opt.provider)
     res = BUILDERS[opt.dataset_type](raw, maps, opt)
     issues = validate(res, opt, sha256(data), db_path=db_path)
     iid = commit(data, path.name, sheet, raw, res, maps, opt, issues, db_path=db_path, raw_dir=raw_dir,

@@ -1,7 +1,7 @@
 # Recruitment monitor
 
 Reads public announcements (roster decisions, options declined or exercised, releases, departures, loans, signings),
-connects them to players **already in this database**, and keeps a recruitment inbox and a daily brief. It adds three
+connects them to players **already in this database**, and keeps a recruitment inbox. (The Daily Brief page was removed in the Scout Search version; the scheduled job still writes the brief file.) It adds three
 pages to the app and a small background scan. It does not retrain or change the translation model, its benchmarks, any
 dataset use level, any player ID, note or shortlist entry. It contacts no player, agent or club; it only reads public pages.
 
@@ -11,8 +11,8 @@ dataset use level, any player ID, note or shortlist entry. It contacts no player
   separate blocks: **The source confirms**, **Our database records** (with season and export dates), **The system infers**.
   Buttons: save a decision and note, open the player profile, add to the shortlist (the existing shortlist and roles),
   answer an uncertain match, read one pasted announcement link, export CSV.
-* **Daily Brief** (Recruitment menu): what is new or changed since the previous brief, shortlist first. Also saved as a file in
-  `RIFC Translation Engine/data/briefs/`.
+* **Daily Brief file** (no page since the Scout Search version): what is new or changed since the previous brief, saved in
+  `RIFC Translation Engine/data/briefs/` when the scheduled job runs.
 * **Monitor Status** (Admin menu): every source with its last result and failures, player coverage, scan history, the
   automatic schedule, AI status and the log.
 

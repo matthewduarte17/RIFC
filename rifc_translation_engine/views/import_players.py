@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from engine import db
-from engine.ingest import (BUILDERS, ImportOptions, auto_map, commit, frame_to_mapping, mapping_to_frame,
+from engine.ingest import (BUILDERS, ImportOptions, auto_map, looks_statsbomb, commit, frame_to_mapping, mapping_to_frame,
                            read_file, sha256, target_options, validate)
 from engine.schema import DATASET_TYPES, PROVIDERS, USLC
 from ui import df_show, setup
@@ -92,7 +92,10 @@ mappings = {}
 for i, (sig, items) in enumerate(layouts.items()):
     names = ", ".join(x["file"].name for x in items)
     st.markdown(f"**Layout {i + 1}** ({len(items)} file{'s' if len(items) > 1 else ''}): {names}")
-    maps = auto_map(list(sig), dtype)
+    if dtype == "player_season" and provider != "StatsBomb" and looks_statsbomb(list(sig)):
+        st.warning("These columns look like a StatsBomb export (StatsBomb rates are per 90). Set Data provider to "
+                   "StatsBomb above so they are read correctly.")
+    maps = auto_map(list(sig), dtype, provider)
     frame = mapping_to_frame(maps, items[0]["raw"])
     edited = st.data_editor(
         frame, hide_index=True, width="stretch", key=f"map_{dtype}_{i}_{hash(sig)}",

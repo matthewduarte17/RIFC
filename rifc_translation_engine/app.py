@@ -9,10 +9,9 @@ import streamlit as st
 st.set_page_config(page_title="RIFC Recruitment", layout="wide")
 
 recruitment = [
-    st.Page("views/discovery.py", title="Recruitment Discovery", icon=":material/scatter_plot:", default=True),
+    st.Page("views/scout.py", title="Scout Search", icon=":material/manage_search:", default=True),
+    st.Page("views/discovery.py", title="Recruitment Discovery", icon=":material/scatter_plot:"),
     st.Page("views/inbox.py", title="Recruitment Inbox", icon=":material/inbox:"),
-    st.Page("views/brief.py", title="Daily Brief", icon=":material/summarize:"),
-    st.Page("views/targets.py", title="Potential Targets", icon=":material/target:"),
     st.Page("views/player_projection.py", title="Player Profile", icon=":material/person_search:"),
     st.Page("views/compare_rifc.py", title="Compare with RIFC", icon=":material/compare_arrows:"),
     st.Page("views/shortlist.py", title="Recruitment Shortlist", icon=":material/format_list_bulleted:"),

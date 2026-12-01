@@ -38,7 +38,7 @@ with st.expander("Add a candidate", expanded=R.shortlist().empty):
 
 sl = R.shortlist()
 if sl.empty:
-    st.info("The shortlist is empty. Add candidates here, from Recruitment Discovery, Potential Targets or a profile.")
+    st.info("The shortlist is empty. Add candidates here, from Scout Search, Recruitment Discovery or a profile.")
     st.stop()
 
 # one entry per player; projections use his latest eligible season (450+ minutes, outfield)
